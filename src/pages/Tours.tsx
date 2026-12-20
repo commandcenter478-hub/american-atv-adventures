@@ -23,7 +23,7 @@ export function Tours() {
           </p>
           <div className="hero-stats">
             <div>
-              <strong>– 1 Hour</strong>
+              <strong>1 Hour</strong>
               <span>Tour duration</span>
             </div>
             <div>
