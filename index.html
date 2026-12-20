@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Old clean paths such as /tours are served by 404.html. Send them to the hash route.
+      (function () {
+        var routes = ["tours", "videos", "safety", "about", "faqs", "location", "contact", "privacy", "terms", "cookies"];
+        var path = location.pathname.replace(/\/$/, "");
+        var last = path.split("/").pop();
+        if (routes.indexOf(last) !== -1 && location.hash.indexOf("#/") !== 0) {
+          var dir = path.slice(0, path.length - last.length);
+          location.replace(dir + "#/" + last + location.search);
+        }
+      })();
+    </script>
+    <title>American ATV Adventures — Guided Off-Road Experiences in Georgia</title>
+    <meta
+      name="description"
+      content="Guided ATV tours in Fairburn, Georgia, about 15 minutes from Atlanta. One-hour rides from $150 a person. Riders must be 18+ with a valid ID."
+    />
+    <meta name="theme-color" content="#1e3a8a" />
+    <link rel="icon" href="./media/logo.jpg" type="image/jpeg" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="American ATV Adventures — Guided Off-Road Experiences in Georgia" />
+    <meta
+      property="og:description"
+      content="Guided ATV tours near Atlanta. Real trail video, $150 to $450 rides, and a $250 refundable deposit. 18+ with a valid ID."
+    />
+    <meta property="og:image" content="./media/02_creek_and_night_ride_poster.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="preload" href="./media/logo.jpg" as="image" />
+    <link rel="preload" href="./media/02_creek_and_night_ride_poster.jpg" as="image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SportsActivityLocation",
+        "name": "American ATV Adventures",
+        "description": "Guided ATV tours in Fairburn, Georgia, about 15 minutes from Atlanta.",
+        "telephone": "+1-404-610-2719",
+        "email": "americanatvadventures@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Fairburn",
+          "addressRegion": "GA",
+          "addressCountry": "US"
+        },
+        "foundingDate": "2020",
+        "priceRange": "$150-$450"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 1rem; font-family: Georgia, serif">
+        American ATV Adventures in Fairburn, Georgia. Call
+        <a href="tel:+14046102719">(404) 610-2719</a>
+        or email
+        <a href="mailto:americanatvadventures@gmail.com">americanatvadventures@gmail.com</a>.
+        This page needs JavaScript to show tours and trail video.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
