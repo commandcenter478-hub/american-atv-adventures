@@ -40,10 +40,10 @@ function ScrollToTop() {
   return null;
 }
 
-export function HeroBackdrop({ file }: { file: string }) {
+export function HeroBackdrop({ file, src }: { file?: string; src?: string }) {
   return (
     <div className="hero-bg" aria-hidden="true">
-      <img src={posterSrc(file)} alt="" />
+      <img src={src ?? posterSrc(file ?? "")} alt="" />
       <span className="hero-scrim" />
     </div>
   );

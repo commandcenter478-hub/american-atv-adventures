@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
 import { DocumentTitle, HoursList } from "../components/Blocks";
 import { HeroBackdrop } from "../components/Layout";
-import { MAPS_HREF, PHONE_DISPLAY, PHONE_HREF, posterSrc, trailFeatures } from "../data";
+import { MAPS_HREF, PHONE_DISPLAY, PHONE_HREF, mediaUrl, posterSrc, scenicViews, trailFeatures } from "../data";
 
 export function Location() {
   return (
     <>
       <DocumentTitle title="Location" />
       <section className="page-hero">
-        <HeroBackdrop file="06_tag_the_person_trails" />
+        <HeroBackdrop src={mediaUrl("scenic-georgia-trail.jpg")} />
         <div className="container page-hero-copy">
           <p className="eyebrow light">Fairburn, Georgia</p>
           <h1>Location & trails</h1>
@@ -69,6 +69,30 @@ export function Location() {
             <HoursList />
             <p className="hint">Reservations required. Wednesday is closed. Call to confirm a time.</p>
           </aside>
+        </div>
+      </section>
+
+      <section className="section scenic-band">
+        <div className="scenic-band-bg" aria-hidden="true">
+          <img src={mediaUrl("scenic-georgia-trail.jpg")} alt="" />
+        </div>
+        <div className="container">
+          <header className="section-heading is-light">
+            <p className="eyebrow light">Georgia outdoors</p>
+            <h2>Woods, Trails & Wildlife</h2>
+            <p>Pine woods, red-clay trails, and the wildlife that lives along them just south of Atlanta.</p>
+          </header>
+          <div className="scenic-grid">
+            {scenicViews.map((item, index) => (
+              <article key={item.file} className={`scenic-card ${index === 0 ? "is-feature" : ""}`}>
+                <img src={mediaUrl(item.file)} alt={item.alt} width={1280} height={720} />
+                <div className="scenic-copy">
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
