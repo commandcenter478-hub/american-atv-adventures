@@ -13,7 +13,7 @@ export function Videos() {
           <p className="eyebrow light">@american_atv_adventures</p>
           <h1>Real trail action</h1>
           <p className="lede">
-            Eight rides from the shop’s TikTok. Vertical clips, poster frames, and play and sound controls.
+            Seven rides from the shop’s TikTok. Vertical clips, poster frames, and play and sound controls.
             View counts are the TikTok totals from December 2026.
           </p>
           <a className="btn btn-tiktok" href={SOCIAL.tiktok} target="_blank" rel="noopener noreferrer">
@@ -25,7 +25,7 @@ export function Videos() {
         <div className="container">
           <SectionHeading
             eyebrow="Gallery"
-            title="All eight clips"
+            title="All seven clips"
             text="Press play on a clip. Starting another one pauses the rest. Sound stays off until you turn it on."
           />
           <div className="video-grid">

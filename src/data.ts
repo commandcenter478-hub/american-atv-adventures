@@ -47,17 +47,6 @@ export const clips: Clip[] = [
     posted: "Nov 2026",
   },
   {
-    id: "02",
-    file: "02_creek_and_night_ride",
-    title: "Creek crossing and night ride",
-    views: "25.8K",
-    likes: "632",
-    duration: "0:24",
-    blurb:
-      "Riders splash a shallow creek in the green woods, then headlights come on for a dusk ride.",
-    posted: "May 2026",
-  },
-  {
     id: "03",
     file: "03_looking_for_something_new_montage",
     title: "Something new in Atlanta",
@@ -121,7 +110,7 @@ export const clips: Clip[] = [
   },
 ];
 
-export const heroClip = clips[1];
+export const heroClip = clips[0];
 
 /** Relative to the document base so media loads under `/american-atv-adventures/` and `/`. */
 export function mediaUrl(file: string) {
@@ -161,9 +150,9 @@ export const reasons = [
   },
   {
     title: "Scenic Trails",
-    file: "02_creek_and_night_ride",
-    alt: "Riders crossing a shallow creek on a wooded trail near Atlanta",
-    text: "Creek crossings, wooded two-tracks, and red-dirt ruts about 15 minutes south of Atlanta.",
+    file: "06_tag_the_person_trails",
+    alt: "ATVs riding a wooded dirt trail near Atlanta",
+    text: "Wooded two-tracks and red-dirt ruts about 15 minutes south of Atlanta.",
   },
   {
     title: "Beginner Friendly",
@@ -409,9 +398,9 @@ export const protocols = [
 export const trailFeatures = [
   {
     title: "Natural beauty",
-    text: "Woods, creeks, and red dirt just south of the city.",
-    file: "02_creek_and_night_ride",
-    alt: "ATVs crossing a creek under green trees",
+    text: "Woods and red dirt just south of the city.",
+    file: "03_looking_for_something_new_montage",
+    alt: "ATVs on a wooded trail just south of Atlanta",
   },
   {
     title: "Trails we know",
@@ -421,7 +410,7 @@ export const trailFeatures = [
   },
   {
     title: "Worth a photo",
-    text: "Creek crossings and the lineup before you roll out.",
+    text: "The lineup before you roll out.",
     file: "05_group_lets_go_ride",
     alt: "Riders posing with ATVs before the tour",
   },

@@ -24,7 +24,7 @@ export function Home() {
         title="American ATV Adventures — Guided Off-Road Experiences in Georgia"
       />
       <section className="home-hero">
-        <HeroBackdrop file="02_creek_and_night_ride" />
+        <HeroBackdrop file="01_muddy_trail_reply" />
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="hero-kicker">
@@ -152,7 +152,7 @@ export function Home() {
             light
             eyebrow="Real trail action"
             title="TikTok video gallery"
-            text="Eight clips from @american_atv_adventures. They play from this site — press play and use the sound button."
+            text="Seven clips from @american_atv_adventures. They play from this site — press play and use the sound button."
           />
           <Carousel>
             {clips.map((clip) => (

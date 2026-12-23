@@ -86,8 +86,8 @@ export function About() {
               the controls work, and ride trails we know.
             </p>
             <img
-              src={posterSrc("02_creek_and_night_ride")}
-              alt="Riders crossing a creek on a guided trail"
+              src={posterSrc("06_tag_the_person_trails")}
+              alt="Riders on a wooded dirt trail"
               width={720}
               height={1280}
             />
