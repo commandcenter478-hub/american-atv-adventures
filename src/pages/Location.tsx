@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { DocumentTitle, HoursList } from "../components/Blocks";
-import { Leaves, Pines } from "../components/Layout";
+import { HeroBackdrop } from "../components/Layout";
 import { MAPS_HREF, PHONE_DISPLAY, PHONE_HREF, posterSrc, trailFeatures } from "../data";
 
 export function Location() {
@@ -8,10 +8,7 @@ export function Location() {
     <>
       <DocumentTitle title="Location" />
       <section className="page-hero">
-        <div className="hero-bg" aria-hidden="true">
-          <Leaves />
-          <Pines />
-        </div>
+        <HeroBackdrop file="06_tag_the_person_trails" />
         <div className="container page-hero-copy">
           <p className="eyebrow light">Fairburn, Georgia</p>
           <h1>Location & trails</h1>

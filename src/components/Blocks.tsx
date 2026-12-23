@@ -32,7 +32,7 @@ export function SectionHeading({
 }) {
   return (
     <header className={`section-heading ${light ? "is-light" : ""}`}>
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+      {eyebrow && <p className={`eyebrow ${light ? "light" : ""}`}>{eyebrow}</p>}
       <h2>{title}</h2>
       {text && <p>{text}</p>}
     </header>

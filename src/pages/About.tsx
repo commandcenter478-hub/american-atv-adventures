@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { DocumentTitle } from "../components/Blocks";
-import { Leaves, Pines } from "../components/Layout";
+import { HeroBackdrop } from "../components/Layout";
 import { posterSrc } from "../data";
 
 const timeline = [
@@ -26,10 +26,7 @@ export function About() {
     <>
       <DocumentTitle title="About" />
       <section className="page-hero">
-        <div className="hero-bg" aria-hidden="true">
-          <Leaves />
-          <Pines />
-        </div>
+        <HeroBackdrop file="08_lets_ride_muddy_trails" />
         <div className="container split-hero">
           <div className="page-hero-copy">
             <p className="eyebrow light">Est. 2020</p>

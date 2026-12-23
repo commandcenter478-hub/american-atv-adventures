@@ -1,6 +1,6 @@
 import { DocumentTitle, SectionHeading } from "../components/Blocks";
 import { VideoCard } from "../components/Media";
-import { Leaves, Pines } from "../components/Layout";
+import { HeroBackdrop } from "../components/Layout";
 import { SOCIAL, clips } from "../data";
 
 export function Videos() {
@@ -8,10 +8,7 @@ export function Videos() {
     <>
       <DocumentTitle title="Trail Videos" />
       <section className="page-hero">
-        <div className="hero-bg" aria-hidden="true">
-          <Leaves />
-          <Pines />
-        </div>
+        <HeroBackdrop file="03_looking_for_something_new_montage" />
         <div className="container page-hero-copy">
           <p className="eyebrow light">@american_atv_adventures</p>
           <h1>Real trail action</h1>

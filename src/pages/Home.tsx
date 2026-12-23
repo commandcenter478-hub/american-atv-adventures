@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { DocumentTitle, GroupCallout, PolicySection, SectionHeading } from "../components/Blocks";
-import { FlagScene, Leaves, Pines } from "../components/Layout";
+import { HeroBackdrop } from "../components/Layout";
 import { Carousel, VideoCard } from "../components/Media";
 import { IconCheck } from "../components/Icons";
 import {
@@ -24,21 +24,10 @@ export function Home() {
         title="American ATV Adventures — Guided Off-Road Experiences in Georgia"
       />
       <section className="home-hero">
-        <div className="hero-bg" aria-hidden="true">
-          <Leaves />
-          <span className="orb orb-a" />
-          <span className="orb orb-b" />
-          <span className="sprig sprig-tr">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="#ea580c">
-              <path d="M12 2c1 4-1 6-1 6s3 1 4 4-1 5-3 6c2 1 3 3 2 5-1 3-4 3-5 2 1 3 0 6-1 8h-2c-1-2-2-5-1-8-1 1-4 1-5-2-1-2 0-4 2-5-2-1-3-4-2-6 1-3 4-4 4-4s-2-2-1-6h9z" />
-            </svg>
-          </span>
-          <Pines />
-        </div>
+        <HeroBackdrop file="02_creek_and_night_ride" />
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="hero-kicker">
-              <FlagScene />
               <p>Guided ATV tours · Fairburn, Georgia</p>
             </div>
             <h1>
