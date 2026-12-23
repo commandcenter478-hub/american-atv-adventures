@@ -395,27 +395,6 @@ export const protocols = [
   },
 ] as const;
 
-export const scenicViews = [
-  {
-    file: "scenic-georgia-trail.jpg",
-    title: "Georgia pine woods",
-    text: "A red-clay trail winding through tall pines at golden hour.",
-    alt: "Golden-hour red-clay trail winding through Georgia pine woods",
-  },
-  {
-    file: "scenic-bald-eagle.jpg",
-    title: "Bald eagle",
-    text: "A bald eagle over a sunlit Georgia pine forest ridge.",
-    alt: "Bald eagle soaring over a sunlit Georgia pine forest ridge",
-  },
-  {
-    file: "scenic-whitetail-deer.jpg",
-    title: "White-tailed deer",
-    text: "A buck and doe beside a wooded Georgia trail.",
-    alt: "White-tailed buck and doe beside a wooded Georgia trail",
-  },
-] as const;
-
 export const trailFeatures = [
   {
     title: "Natural beauty",

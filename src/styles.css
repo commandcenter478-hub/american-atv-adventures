@@ -1034,68 +1034,7 @@ p { margin: 0 0 0.85rem; }
   padding: 0.55rem 0.95rem;
 }
 
-.scenic-band {
-  position: relative;
-  overflow: hidden;
-  color: white;
-  background: var(--navy-deep);
-}
-.scenic-band-bg {
-  position: absolute;
-  inset: 0;
-}
-.scenic-band-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 55%;
-}
-.scenic-band-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(14, 24, 41, 0.82), rgba(14, 24, 41, 0.9));
-}
-.scenic-band .container { position: relative; z-index: 1; }
-.scenic-band .section-heading h2,
-.scenic-band .section-heading p { color: white; }
-.scenic-band .section-heading p { color: rgba(255, 255, 255, 0.84); }
-.scenic-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 1rem;
-}
-.scenic-card {
-  position: relative;
-  overflow: hidden;
-  min-height: 220px;
-  border-radius: 22px;
-  border: 1px solid rgba(224, 160, 69, 0.28);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.scenic-card.is-feature { grid-row: 1 / span 2; min-height: 460px; }
-.scenic-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-.scenic-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.34); }
-.scenic-card:hover img { transform: scale(1.05); }
-.scenic-copy {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 1.2rem 1.15rem 1.1rem;
-  background: linear-gradient(180deg, transparent, rgba(14, 24, 41, 0.88));
-}
-.scenic-copy h3 { margin: 0 0 0.25rem; color: white; font-size: 1.35rem; }
-.scenic-copy p { margin: 0; color: rgba(255, 255, 255, 0.86); }
-
-#policy, #videos, #tours, #visit, #woods, #main { scroll-margin-top: calc(var(--header-h) + 8px); }
+#policy, #videos, #tours, #visit, #main { scroll-margin-top: calc(var(--header-h) + 8px); }
 
 @media (min-width: 1280px) {
   .brand-copy { display: flex; }
@@ -1111,9 +1050,7 @@ p { margin: 0 0 0.85rem; }
   .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-  .hero-grid, .split-hero, .policy-layout, .find-grid, .contact-grid, .story-grid, .footer-grid, .package, .scenic-grid { grid-template-columns: 1fr; }
-  .scenic-card.is-feature { grid-row: auto; min-height: 280px; }
-  .scenic-card { min-height: 220px; }
+  .hero-grid, .split-hero, .policy-layout, .find-grid, .contact-grid, .story-grid, .footer-grid, .package { grid-template-columns: 1fr; }
   .hero-still { justify-self: start; }
   .contact-aside { order: -1; }
   .popular-grid { grid-template-columns: 1fr; }
@@ -1162,5 +1099,5 @@ p { margin: 0 0 0.85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .btn:hover, .book-now:hover, .clip-card:hover, .popular-card:hover, .reason-card:hover, .icon-card:hover, .package:hover, .scenic-card:hover { transform: none; }
+  .btn:hover, .book-now:hover, .clip-card:hover, .popular-card:hover, .reason-card:hover, .icon-card:hover, .package:hover { transform: none; }
 }

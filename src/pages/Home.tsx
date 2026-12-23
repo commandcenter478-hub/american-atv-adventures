@@ -11,11 +11,9 @@ import {
   clips,
   heroClip,
   hours,
-  mediaUrl,
   packages,
   posterSrc,
   reasons,
-  scenicViews,
 } from "../data";
 
 export function Home() {
@@ -93,31 +91,6 @@ export function Home() {
               Learn More About Us
             </Link>
           </p>
-        </div>
-      </section>
-
-      <section className="section scenic-band" id="woods">
-        <div className="scenic-band-bg" aria-hidden="true">
-          <img src={mediaUrl("scenic-georgia-trail.jpg")} alt="" />
-        </div>
-        <div className="container">
-          <SectionHeading
-            light
-            eyebrow="Georgia outdoors"
-            title="Woods, Trails & Wildlife"
-            text="Pine woods, red-clay trails, and the wildlife that lives along them just south of Atlanta."
-          />
-          <div className="scenic-grid">
-            {scenicViews.map((item, index) => (
-              <article key={item.file} className={`scenic-card ${index === 0 ? "is-feature" : ""}`}>
-                <img src={mediaUrl(item.file)} alt={item.alt} width={1280} height={720} />
-                <div className="scenic-copy">
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 
