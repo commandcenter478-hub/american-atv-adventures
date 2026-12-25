@@ -2,8 +2,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { Clip } from "../data";
-import { posterSrc, videoSrc } from "../data";
-import { IconCalendar, IconPause, IconPlay, IconVolume, IconVolumeOff } from "./Icons";
+import { SOCIAL, posterSrc, videoSrc } from "../data";
+import { IconCalendar, IconPause, IconPlay, IconTikTok, IconVolume, IconVolumeOff } from "./Icons";
 
 type VideoCardProps = {
   clip: Clip;
@@ -14,10 +14,13 @@ type VideoCardProps = {
 export function VideoCard({ clip, variant = "portrait", detailed = false }: VideoCardProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const instanceId = useId();
-  const [playing, setPlaying] = useState(false);
+  const isHero = variant === "hero";
+  const [playing, setPlaying] = useState(isHero);
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const [failed, setFailed] = useState(false);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const [autoplayFailed, setAutoplayFailed] = useState(false);
 
   useEffect(() => {
     const onOther = (event: Event) => {
@@ -25,7 +28,19 @@ export function VideoCard({ clip, variant = "portrait", detailed = false }: Vide
       if (id !== instanceId) ref.current?.pause();
     };
     const onHide = () => {
-      if (document.hidden) ref.current?.pause();
+      const video = ref.current;
+      if (!video) return;
+      if (document.hidden) {
+        video.pause();
+        return;
+      }
+      if (isHero && !heroPaused && !failed) {
+        video.muted = muted;
+        void video.play().catch(() => {
+          setPlaying(false);
+          setAutoplayFailed(true);
+        });
+      }
     };
     window.addEventListener("aaa-play", onOther);
     document.addEventListener("visibilitychange", onHide);
@@ -33,7 +48,32 @@ export function VideoCard({ clip, variant = "portrait", detailed = false }: Vide
       window.removeEventListener("aaa-play", onOther);
       document.removeEventListener("visibilitychange", onHide);
     };
-  }, [instanceId]);
+  }, [instanceId, isHero, heroPaused, failed, muted]);
+
+  useEffect(() => {
+    if (!isHero) return;
+    const video = ref.current;
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+    const start = () => {
+      void video
+        .play()
+        .then(() => {
+          setPlaying(true);
+          setAutoplayFailed(false);
+        })
+        .catch(() => {
+          setPlaying(false);
+          setAutoplayFailed(true);
+        });
+    };
+    if (video.readyState >= 2) start();
+    else video.addEventListener("loadeddata", start, { once: true });
+    return () => video.removeEventListener("loadeddata", start);
+  }, [isHero]);
 
   async function playFromGesture() {
     const video = ref.current;
@@ -58,8 +98,10 @@ export function VideoCard({ clip, variant = "portrait", detailed = false }: Vide
     if (!video || failed) return;
     if (!video.paused) {
       video.pause();
+      if (isHero) setHeroPaused(true);
       return;
     }
+    if (isHero) setHeroPaused(false);
     await playFromGesture();
   }
 
@@ -88,7 +130,9 @@ export function VideoCard({ clip, variant = "portrait", detailed = false }: Vide
           poster={posterSrc(clip.file)}
           muted
           playsInline
-          preload={variant === "hero" ? "metadata" : "none"}
+          autoPlay={isHero}
+          loop={isHero}
+          preload={isHero ? "auto" : "none"}
           aria-label={label}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
@@ -104,6 +148,18 @@ export function VideoCard({ clip, variant = "portrait", detailed = false }: Vide
           }}
           onError={() => setFailed(true)}
         />
+        {isHero && (
+          <a
+            className="tiktok-badge"
+            href={SOCIAL.tiktok}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="American ATV Adventures on TikTok"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <IconTikTok />
+          </a>
+        )}
         <span className="views-pill" aria-hidden="true">
           {clip.views} views
         </span>
@@ -111,16 +167,24 @@ export function VideoCard({ clip, variant = "portrait", detailed = false }: Vide
           type="button"
           className="sound-btn"
           aria-pressed={!muted}
-          aria-label={muted ? `Turn sound on for ${clip.title}` : `Turn sound off for ${clip.title}`}
+          aria-label={
+            muted
+              ? isHero
+                ? `Unmute ${clip.title}`
+                : `Turn sound on for ${clip.title}`
+              : isHero
+                ? `Mute ${clip.title}`
+                : `Turn sound off for ${clip.title}`
+          }
           onClick={(event) => {
             event.stopPropagation();
             void turnSound(muted);
           }}
         >
           {muted ? <IconVolumeOff /> : <IconVolume />}
-          <span>{muted ? "Sound" : "On"}</span>
+          <span>{muted ? (isHero ? "Unmute" : "Sound") : "On"}</span>
         </button>
-        {!playing && !failed && (
+        {!playing && !failed && (!isHero || heroPaused || autoplayFailed) && (
           <button
             type="button"
             className="big-play"

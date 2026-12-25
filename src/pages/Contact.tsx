@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 import { BookingForm, DocumentTitle, HoursList } from "../components/Blocks";
-import { Leaves, Pines } from "../components/Layout";
+import { HeroBackdrop } from "../components/Layout";
 import { IconMail, IconPhone, IconPin } from "../components/Icons";
 import { EMAIL, EMAIL_HREF, MAPS_HREF, PHONE_DISPLAY, PHONE_HREF } from "../data";
 
@@ -12,10 +12,7 @@ export function Contact() {
     <>
       <DocumentTitle title="Contact" />
       <section className="page-hero">
-        <div className="hero-bg" aria-hidden="true">
-          <Leaves />
-          <Pines />
-        </div>
+        <HeroBackdrop file="04_riders_gearing_up_and_trails" />
         <div className="container page-hero-copy">
           <p className="eyebrow light">Reservations</p>
           <h1>Contact us</h1>

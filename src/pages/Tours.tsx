@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { CheckList, CtaBand, DocumentTitle, GroupCallout, PolicySection } from "../components/Blocks";
-import { FlagScene, Leaves, Pines } from "../components/Layout";
+import { HeroBackdrop } from "../components/Layout";
 import { packages, posterSrc } from "../data";
 
 export function Tours() {
@@ -8,13 +8,7 @@ export function Tours() {
     <>
       <DocumentTitle title="Tours & Packages" />
       <section className="page-hero is-center">
-        <div className="hero-bg" aria-hidden="true">
-          <Leaves />
-          <span className="orb orb-a" />
-          <span className="orb orb-b" />
-          <Pines />
-        </div>
-        <FlagScene />
+        <HeroBackdrop file="05_group_lets_go_ride" />
         <div className="container page-hero-copy">
           <h1>Our ATV Adventures</h1>
           <p className="lede">

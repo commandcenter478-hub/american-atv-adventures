@@ -22,7 +22,7 @@ When DNS for `Americanatvadventures.com` points at GitHub Pages, add that domain
 ## What’s in here
 
 - Pages follow the live shop: home, tours, safety, about, FAQs, location, and contact, plus a trail-video gallery.
-- Photos, the badge logo, and all eight MP4s are in `public/media/` and are served by the site.
+- Photos, the badge logo, and the trail MP4s are in `public/media/` and are served by the site.
 - Clips are from TikTok [@american_atv_adventures](https://www.tiktok.com/@american_atv_adventures). View counts on the cards are the totals captured in December 2026, not a live counter.
 - The contact form does not take payment and does not store a submission. It shows a confirmation, then the guest calls (404) 610-2719 or emails the request.
 

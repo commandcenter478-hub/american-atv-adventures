@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { DocumentTitle, FaqList } from "../components/Blocks";
-import { Leaves, Pines } from "../components/Layout";
+import { HeroBackdrop } from "../components/Layout";
 import { PHONE_DISPLAY, PHONE_HREF } from "../data";
 
 export function Faqs() {
@@ -8,10 +8,7 @@ export function Faqs() {
     <>
       <DocumentTitle title="FAQs" />
       <section className="page-hero">
-        <div className="hero-bg" aria-hidden="true">
-          <Leaves />
-          <Pines />
-        </div>
+        <HeroBackdrop file="01_muddy_trail_reply" />
         <div className="container page-hero-copy">
           <p className="eyebrow light">Before you book</p>
           <h1>Frequently asked questions</h1>
