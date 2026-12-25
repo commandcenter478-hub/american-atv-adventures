@@ -362,6 +362,17 @@ p { margin: 0 0 0.85rem; }
 .home-hero .lede, .page-hero .lede { color: rgba(255, 255, 255, 0.88); font-size: 1.08rem; max-width: 38rem; }
 .hero-grid, .page-hero-copy, .split-hero { position: relative; z-index: 3; }
 .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 2.4rem; align-items: center; }
+.hero-flag {
+  width: min(248px, 64vw);
+  height: 142px;
+  margin: 0 0 0.9rem;
+  pointer-events: none;
+}
+.hero-flag canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
 .hero-kicker { display: flex; align-items: center; gap: 0.75rem; }
 .hero-kicker p {
   margin: 0;
@@ -450,6 +461,23 @@ p { margin: 0 0 0.85rem; }
 }
 .frame.is-hero video { object-fit: cover; object-position: center 60%; }
 .views-pill, .sound-btn, .big-play, .control-bar, .hero-book, .play-failed { position: absolute; z-index: 3; }
+.tiktok-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 4;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.52);
+  color: white;
+  text-decoration: none;
+  font-size: 0.92rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+.is-hero-card .views-pill { left: 44px; }
 .views-pill {
   top: 10px;
   left: 10px;
@@ -1058,6 +1086,7 @@ p { margin: 0 0 0.85rem; }
   .package-media img { min-height: 0; height: 100%; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .home-hero { padding: 2.2rem 0 2.8rem; }
+  .hero-flag { width: min(188px, 56vw); height: 110px; margin-bottom: 0.7rem; }
   .page-hero { padding: 2.4rem 0 2.6rem; }
 }
 @media (max-width: 740px) {

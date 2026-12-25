@@ -3,6 +3,7 @@ import { DocumentTitle, GroupCallout, PolicySection, SectionHeading } from "../c
 import { HeroBackdrop } from "../components/Layout";
 import { Carousel, VideoCard } from "../components/Media";
 import { IconCheck } from "../components/Icons";
+import { WavingFlag } from "../components/WavingFlag";
 import {
   MAPS_HREF,
   PHONE_DISPLAY,
@@ -27,6 +28,7 @@ export function Home() {
         <HeroBackdrop file="01_muddy_trail_reply" />
         <div className="container hero-grid">
           <div className="hero-copy">
+            <WavingFlag />
             <div className="hero-kicker">
               <p>Guided ATV tours · Fairburn, Georgia</p>
             </div>
